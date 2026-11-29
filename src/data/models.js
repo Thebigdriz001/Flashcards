@@ -22,3 +22,9 @@ export function createCard(deckId, front, back) {
     createdAt: new Date().toISOString(),
   };
 }
+/** Returns a copy of the deck with a new name. Throws if empty. */
+export function renameDeck(deck, name) {
+  const trimmed = String(name ?? "").trim();
+  if (!trimmed) throw new Error("Deck name is required");
+  return { ...deck, name: trimmed };
+}
